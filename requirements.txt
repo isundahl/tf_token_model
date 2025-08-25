@@ -1,0 +1,6 @@
+tensorflow
+jupyter
+numpy
+streamlit>=1.36
+scikit-learn>=1.4
+pandas>=2.2

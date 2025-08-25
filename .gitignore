@@ -1,0 +1,15 @@
+# venv
+.venv/
+venv/
+env/
+
+# python cache
+__pycache__/
+*.pyc
+
+# jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
