@@ -1,7 +1,7 @@
 # Tiny Character-Level Chatbot (Live-Train)          Ian Sundahl                8/24/2025
 
 A minimal character-level language model built with TensorFlow/Keras that learns letter patterns and completes text.  
-Add training text, click Run, and watch it adapt in seconds. Perfect for quick demos and interviews.
+Add training text, click Run, and watch it adapt in seconds. 
 
 ## Features
 - Character-level response model (IN → OUT) with `<eos>` termination
