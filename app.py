@@ -171,6 +171,7 @@ with st.sidebar:
                 with st.spinner("Retraining model…"):
                     res = subprocess.run(cmd, capture_output=True, text=True)
                 st.code(res.stdout or "(no stdout)")
+                load_train_and_model.clear()  # pick up the retrained model
                 if res.stderr:
                     st.error(res.stderr)
 
@@ -290,23 +291,6 @@ if st.session_state.history:
         _pname, _fname = "Auto", "Classic (nearest pair)"
 
     st.markdown("#### Answer")
-if st.session_state.history:
-    item = st.session_state.history[0]
-    fb_q = None; fb_score = None
-    if len(item) >= 8:
-        _p, _aP, _aF, _dt, _pname, _fname, fb_q, fb_score = item[:8]
-    elif len(item) == 6:
-        _p, _aP, _aF, _dt, _pname, _fname = item
-    elif len(item) == 4:
-        _p, _aP, _dt, _aF = item
-        _pname, _fname = "Auto", "Classic (nearest pair)"
-    else:
-        _p = item[0] if len(item)>0 else ""
-        _aP = item[1] if len(item)>1 else ""
-        _aF = item[2] if len(item)>2 else ""
-        _dt = item[3] if len(item)>3 else 0.0
-        _pname, _fname = "Auto", "Classic (nearest pair)"
-
     # Primary block (single HTML to avoid stray bars)
     st.markdown(
         f"""

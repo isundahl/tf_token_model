@@ -11,7 +11,7 @@ Add training text, click Run, and watch it adapt in seconds.
 - Max output length cap
 - CLI commands: train, infer, add pairs live
 - JSON-based training data (`pairs.json`)
-- Genearted JSON vocabulary (`vocab.json`)
+- Generated JSON vocabulary (`vocab.json`)
 
 ## Files
 app.py                 # Streamlit UI (primary vs fallback + scores)
@@ -42,7 +42,7 @@ jupyter notebook tf_character_completion.ipynb
 
 OR
 
-python train.py
+python train.py train
 
 ### Data format
 

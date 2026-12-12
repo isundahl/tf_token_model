@@ -477,8 +477,8 @@ def generate_from_prompt_seq2seq(model, cfg, prompt, stoi, itos):
             verbose=0
         )[0]  # (T, V)
 
-        nonpad = int(np.count_nonzero(np.array(din) != PAD))
-        last_pos = max(0, min(nonpad - 1, T - 1))
+        # din is left-padded, so the newest decoder token is always at T-1
+        last_pos = T - 1
         p = probs_seq[last_pos].astype(np.float64, copy=True)
 
         # ---- masks & guards ----

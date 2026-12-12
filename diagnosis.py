@@ -31,7 +31,9 @@ def check_model_vocab(model_path, vocab_path):
     if not mp.exists():
         print(f"[ERR] Model not found: {mp.resolve()}")
         sys.exit(2)
-    model = tf.keras.models.load_model(mp)
+    import importlib
+    importlib.import_module("train")  # registers the custom layers and loss
+    model = tf.keras.models.load_model(mp, compile=False)
     tokens, _, _ = load_vocab(vocab_path)
     mv = model.output_shape[-1]
     vv = len(tokens)
@@ -67,7 +69,7 @@ def mini_overfit():
     if X.shape[0] == 0:
         print("[ERR] build_dataset returned no samples")
         return False
-    model = train.build_model(len(stoi), {"embed_dim":128,"rnn_units":256,"bidirectional":False})
+    model = train.build_model(len(stoi), {"seq_len":64,"embed_dim":128,"rnn_units":256,"bidirectional":False})
     model.fit(X,y,epochs=40,batch_size=32,verbose=0)
     CFG={"seq_len":64,"temperature":0.0,"top_k":1,"top_p":1.0,"repetition_penalty":1.0,"max_new":20,"pairs_path":"pairs.json","min_toks":3,"eos_bias":-2}
     out = train.generate_from_prompt(model, CFG, "do you drink coffee", stoi, itos)
