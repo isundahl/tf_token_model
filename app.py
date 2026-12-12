@@ -176,7 +176,7 @@ with st.sidebar:
                     st.error(res.stderr)
 
 # =============================
-# Main — Clean, impressive UI for Maia ✨
+# Main UI
 # =============================
 
 st.markdown(
@@ -200,7 +200,7 @@ st.markdown(
         <div style="font-size:28px">💬</div>
         <div>
           <div style="font-size:22px; font-weight:700;">Ian’s Response Console</div>
-          <div class="subtle">Tuned to impress <b>Maia</b> with clean, confident answers.</div>
+          <div class="subtle">Seq2Seq answers with a nearest-pair fallback.</div>
         </div>
       </div>
     </div>

@@ -505,7 +505,7 @@ def generate_from_prompt_seq2seq(model, cfg, prompt, stoi, itos):
 
         # avoid UNK
         if UNK >= 0:
-            p[UNK] *= 0.05
+            p[UNK] = 0.0
 
         # repetition penalty on recent history
         if rep_pen > 1.0 and prev_ids:

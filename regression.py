@@ -132,7 +132,7 @@ def main():
             print("[fatal] tests-file must be a JSON list of strings", file=sys.stderr); sys.exit(2)
     else:
         prompts = [
-            "who is maia",
+            "who are you",
             "what are you coding today",
             "do you drink coffee",
             "what sport do you play",
